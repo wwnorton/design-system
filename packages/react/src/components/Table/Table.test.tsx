@@ -61,17 +61,17 @@ test('Sortable ComposableTable (XS): renders header content alongside cell value
 
 	// First column acts as the row title on XS, so it does not repeat the header.
 	t.is(cells[0].querySelector('.nds-table-cell__header'), null);
-	t.is(within(cells[0] as HTMLElement).getByRole('cell').textContent, tableData.rows[0][0].value);
+	t.is(cells[0].querySelector('.nds-table-cell__content')?.textContent, tableData.rows[0][0].value);
 
 	t.is(cells[1].querySelector('.nds-table-cell__header')?.textContent, 'Age');
 	t.is(
-		within(cells[1] as HTMLElement).getByRole('cell').textContent,
+		cells[1].querySelector('.nds-table-cell__content')?.textContent,
 		tableData.rows[0][1].wrapper?.(tableData.rows[0][1].value),
 	);
 
 	t.is(cells[2].querySelector('.nds-table-cell__header')?.textContent, 'Country');
 	t.is(
-		within(cells[2] as HTMLElement).getByRole('cell').textContent,
+		cells[2].querySelector('.nds-table-cell__content')?.textContent,
 		String(tableData.rows[0][2].value),
 	);
 });
