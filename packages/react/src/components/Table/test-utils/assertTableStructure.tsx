@@ -22,9 +22,19 @@ export function assertTableStructure<Context>(t: ExecutionContext<Context>) {
 		}
 
 		const cells = within(row).getAllByRole('cell');
+		t.is(cells.length, tableData.rows[index - 1].length);
 		cells.forEach((cell, cellIndex) => {
+			// The native `<td>` must be the accessible cell (Safari + VoiceOver
+			// ignores ARIA cells nested inside a `<td>` with its role removed).
+			t.is(cell.tagName, 'TD');
+			t.false(cell.hasAttribute('role'));
+
 			const rowData = tableData.rows[index - 1][cellIndex];
-			t.is(cell.textContent, rowData.wrapper ? rowData.wrapper(rowData.value) : rowData.value);
+			const content = cell.querySelector('.nds-table-cell__content');
+			t.is(
+				content?.textContent,
+				String(rowData.wrapper ? rowData.wrapper(rowData.value) : rowData.value),
+			);
 		});
 	});
 }

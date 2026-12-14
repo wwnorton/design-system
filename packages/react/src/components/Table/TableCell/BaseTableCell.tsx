@@ -23,13 +23,16 @@ export const BaseTableCell = React.forwardRef<HTMLTableCellElement, BaseTableCel
 			);
 		}
 
+		/**
+		 * The native `<td>` must stay the accessible cell. Overriding its role
+		 * (e.g. `role="none"` with an inner `role="cell"`) breaks table
+		 * navigation in Safari + VoiceOver, which builds native table cells
+		 * from the `<td>` elements and ignores ARIA cells nested inside them.
+		 */
 		return (
-			// eslint-disable-next-line jsx-a11y/no-interactive-element-to-noninteractive-role
-			<td role="none" ref={ref} {...tdProps}>
+			<td ref={ref} {...tdProps}>
 				{headerComponent}
-				<div role="cell" className={css.content}>
-					{children}
-				</div>
+				<div className={css.content}>{children}</div>
 			</td>
 		);
 	},
