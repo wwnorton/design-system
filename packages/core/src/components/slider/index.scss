@@ -339,7 +339,7 @@
 	top: calc(var(--mark-top-enabled) * var(--mark-position));
 	left: calc(var(--mark-left-enabled) * var(--mark-position));
 	display: inline-block;
-	font-size: var(--nds-font-size-sm);
+	font-size: var(--nds-font-size-xs);
 	line-height: var(--nds-line-height-2);
 	color: var(--nds-base-color-90);
 	transform: var(--value-indicator-transform);
