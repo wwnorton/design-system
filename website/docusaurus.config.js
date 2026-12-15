@@ -86,12 +86,12 @@ const config = {
 					},
 					// { to: 'blog', label: 'Blog', position: 'left' },
 					{
-						href: "pathname://sassdoc/",
+						href: "pathname:///sassdoc/",
 						label: "Sassdoc",
 						position: "right",
 					},
 					{
-						href: "pathname://storybook/",
+						href: "pathname:///storybook/",
 						label: "Storybook",
 						position: "right",
 					},
