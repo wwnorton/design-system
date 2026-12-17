@@ -82,7 +82,7 @@
     "@babel/preset-react": "^7.27.1",
     "@babel/preset-typescript": "^7.27.1",
     "@chromatic-com/storybook": "^4.0.0",
-    "@commitlint/cli": "^18.6.1",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^18.6.3",
     "@storybook/addon-a11y": "^9.0.4",
     "@storybook/addon-docs": "^9.0.4",
